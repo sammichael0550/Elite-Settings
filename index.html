@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="settings-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-cog"></i> Settings</h2>
+                <div class="user-info">
+                    <img id="currentProfileImage" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Profile">
+                    <div>
+                        <span id="currentDisplayName">John Doe</span>
+                        <span class="username" id="currentUsernameSidebar">@johndoe_23</span>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li class="nav-item active" data-section="general">
+                    <i class="fas fa-globe"></i>
+                    <span>General</span>
+                </li>
+                <li class="nav-item" data-section="privacy">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Privacy</span>
+                </li>
+                <li class="nav-item" data-section="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </li>
+                <li class="nav-item" data-section="security">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Security</span>
+                </li>
+                <li class="nav-item" data-section="restricted">
+                    <i class="fas fa-eye-slash"></i>
+                    <span>Restricted Mode</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="saveAll">
+                    <i class="fas fa-save"></i> Save All Changes
+                </button>
+                <button class="btn btn-secondary btn-block" id="resetAll">
+                    <i class="fas fa-undo"></i> Reset to Default
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- General Settings Section -->
+            <section id="general" class="settings-section active">
+                <div class="section-header">
+                    <h1><i class="fas fa-globe"></i> General Settings</h1>
+                    <p>Manage your general account preferences</p>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Language & Region</h3>
+                    
+                    <div class="form-group">
+                        <label for="language">Language</label>
+                        <select id="language" class="form-control">
+                            <option value="en" selected>English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                            <option value="de">Deutsch</option>
+                            <option value="zh">Spanish</option>
+                            <option value="ja">日本語</option>
+                            <option value="ko">한국어</option>
+                        </select>
+                        <div class="hint">Choose your preferred language for menus and captions</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">Country/Region</label>
+                        <select id="country" class="form-control">
+                            <option value="us" selected>United States</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="ca">Nigeria</option>
+                            <option value="ca">Ghana</option>
+                            <option value="ca">Canada</option>
+                            <option value="au">Australia</option>
+                            <option value="in">India</option>
+                            <option value="de">Germany</option>
+                            <option value="fr">France</option>
+                            <option value="jp">Japan</option>
+                            <option value="kr">South Korea</option>
+                        </select>
+                        <div class="hint">Set your location for relevant content</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timezone">Timezone</label>
+                        <select id="timezone" class="form-control">
+                            <option value="-5" selected>Eastern Time (ET)</option>
+                            <option value="-6">Central Time (CT)</option>
+                            <option value="-7">Mountain Time (MT)</option>
+                            <option value="-8">Pacific Time (PT)</option>
+                            <option value="0">Greenwich Mean Time (GMT)</option>
+                            <option value="+1">Central European Time (CET)</option>
+                            <option value="+9">Japan Standard Time (JST)</option>
+                        </select>
+                        <div class="hint">Set your timezone for accurate time display</div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Playback & Content</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Autoplay next video</strong>
+                                <div class="hint">Automatically play next video in a playlist</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="autoplay" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Autoplay previews</strong>
+                                <div class="hint">Show video previews when hovering over thumbnails</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="autoplayPreviews" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Always show captions</strong>
+                                <div class="hint">Show closed captions by default when available</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="alwaysCaptions">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Appearance</h3>
+                    
+                    <div class="form-group">
+                        <label for="theme">Theme</label>
+                        <select id="theme" class="form-control">
+                            <option value="light" selected>Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">Auto (System)</option>
+                        </select>
+                        <div class="hint">Choose light or dark theme for the interface</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="density">Interface Density</label>
+                        <select id="density" class="form-control">
+                            <option value="comfortable" selected>Comfortable</option>
+                            <option value="compact">Compact</option>
+                            <option value="spacious">Spacious</option>
+                        </select>
+                        <div class="hint">Adjust spacing of interface elements</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" data-section="general">
+                    <i class="fas fa-save"></i> Save General Settings
+                </button>
+            </section>
+            
+            <!-- Privacy Settings Section -->
+            <section id="privacy" class="settings-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-user-shield"></i> Privacy Settings</h1>
+                    <p>Manage your privacy and profile settings</p>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Profile Information</h3>
+                    
+                    <div class="profile-picture-container">
+                        <img id="profileImage" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Profile Picture" class="profile-picture">
+                        <div class="profile-upload">
+                            <p>Upload a new profile picture. Recommended size: 500x500 pixels. Max file size: 5MB.</p>
+                            <input type="file" id="imageUpload" class="file-input" accept="image/*">
+                            <label for="imageUpload" class="file-label">
+                                <i class="fas fa-cloud-upload-alt"></i> Choose Image
+                            </label>
+                            <button id="removePicture" class="btn btn-secondary">
+                                <i class="fas fa-trash-alt"></i> Remove Picture
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="info-text">
+                        <i class="fas fa-info-circle"></i> Your profile picture is visible to other users on the platform.
+                    </div>
+                    
+                    <div class="username-display">
+                        <span>Current Username: <span class="current-value" id="currentUsername">johndoe_23</span></span>
+                        <span id="usernameStatus" class="hint">✓ Available</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newUsername">New Username</label>
+                        <input type="text" id="newUsername" class="form-control" placeholder="Enter new username">
+                        <div class="hint">Username must be 3-20 characters long and can contain letters, numbers, underscores, and periods.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="displayName">Display Name</label>
+                        <input type="text" id="displayName" class="form-control" placeholder="Enter your display name" value="John Doe">
+                        <div class="hint">This is the name that will be visible to other users.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" class="form-control" rows="3" placeholder="Tell others about yourself">Technology enthusiast and content creator. Love coding and sharing knowledge!</textarea>
+                        <div class="hint">A short biography about yourself (max 160 characters)</div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Account Privacy</h3>
+                    
+                    <div class="form-group">
+                        <label for="accountVisibility">Account Visibility</label>
+                        <select id="accountVisibility" class="form-control">
+                            <option value="public">Public - Anyone can see your profile and content</option>
+                            <option value="private" selected>Private - Only approved followers can see your content</option>
+                            <option value="friends">Friends Only - Only your friends can see your content</option>
+                        </select>
+                    </div>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Show activity status</strong>
+                                <div class="hint">Let others see when you're online</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="activityStatus" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Allow tagging</strong>
+                                <div class="hint">Allow others to tag you in posts and comments</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="allowTagging" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Show in search results</strong>
+                                <div class="hint">Allow your profile to appear in search results</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="showInSearch" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Data & Privacy</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Personalized ads</strong>
+                                <div class="hint">Allow personalized ads based on your activity</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="personalizedAds" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Data saving mode</strong>
+                                <div class="hint">Reduce data usage when using mobile data</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="dataSaving">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group password-visibility">
+                        <label for="passwordPrivacy">Confirm Password to Save Changes</label>
+                        <input type="password" id="passwordPrivacy" class="form-control" placeholder="Enter your password">
+                        <button id="togglePasswordPrivacy" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <div class="hint">For security, please enter your password to save any changes.</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" data-section="privacy">
+                    <i class="fas fa-save"></i> Save Privacy Settings
+                </button>
+            </section>
+            
+            <!-- Notifications Settings Section -->
+            <section id="notifications" class="settings-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-bell"></i> Notification Settings</h1>
+                    <p>Control how and when you receive notifications</p>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Notification Channels</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Email notifications</strong>
+                                <div class="hint">Receive notifications via email</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Push notifications</strong>
+                                <div class="hint">Receive push notifications on your devices</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="pushNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>SMS notifications</strong>
+                                <div class="hint">Receive notifications via text message</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="smsNotifications">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Notification Types</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>New followers</strong>
+                                <div class="hint">Notify when someone follows you</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notifyFollowers" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Likes and comments</strong>
+                                <div class="hint">Notify when someone likes or comments on your content</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notifyLikesComments" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Mentions and tags</strong>
+                                <div class="hint">Notify when someone mentions or tags you</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notifyMentions" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Direct messages</strong>
+                                <div class="hint">Notify when you receive a direct message</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notifyMessages" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Announcements</strong>
+                                <div class="hint">Notify about platform announcements and updates</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notifyAnnouncements" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Notification Schedule</h3>
+                    
+                    <div class="form-group">
+                        <label for="notificationFrequency">Notification Frequency</label>
+                        <select id="notificationFrequency" class="form-control">
+                            <option value="realtime" selected>Real-time (as they happen)</option>
+                            <option value="hourly">Hourly digest</option>
+                            <option value="daily">Daily digest</option>
+                            <option value="weekly">Weekly digest</option>
+                        </select>
+                        <div class="hint">How often you want to receive notifications</div>
+                    </div>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Quiet hours</strong>
+                                <div class="hint">Pause notifications during specific hours</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="quietHours">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="quietHoursSettings" style="display: none;">
+                        <label>Quiet Hours Schedule</label>
+                        <div class="time-range">
+                            <div class="time-input">
+                                <label>From:</label>
+                                <input type="time" id="quietStart" value="22:00" class="form-control">
+                            </div>
+                            <div class="time-input">
+                                <label>To:</label>
+                                <input type="time" id="quietEnd" value="07:00" class="form-control">
+                            </div>
+                        </div>
+                        <div class="hint">Notifications will be paused during these hours</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" data-section="notifications">
+                    <i class="fas fa-save"></i> Save Notification Settings
+                </button>
+            </section>
+            
+            <!-- Security Settings Section -->
+            <section id="security" class="settings-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-shield-alt"></i> Security Settings</h1>
+                    <p>Manage your account security and login settings</p>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Login Security</h3>
+                    
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" class="form-control" placeholder="Enter current password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="passwordStrength"></div>
+                            </div>
+                            <span class="strength-text" id="passwordStrengthText">Password strength</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password">
+                        <div id="passwordMatch" class="hint"></div>
+                    </div>
+                    
+                    <button id="changePassword" class="btn btn-primary">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Two-Factor Authentication</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Enable two-factor authentication (2FA)</strong>
+                                <div class="hint">Add an extra layer of security to your account</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="twoFactorAuth">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="twoFactorSettings" style="display: none;">
+                        <div class="form-group">
+                            <label>2FA Method</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="twoFactorMethod" value="app" checked>
+                                    <span class="radio-custom"></span>
+                                    Authenticator App (Google Authenticator, Authy, etc.)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="twoFactorMethod" value="sms">
+                                    <span class="radio-custom"></span>
+                                    SMS Text Message
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="twoFactorMethod" value="email">
+                                    <span class="radio-custom"></span>
+                                    Email
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="app2fa" class="two-factor-method">
+                            <div class="info-text">
+                                <i class="fas fa-info-circle"></i> Scan the QR code with your authenticator app
+                            </div>
+                            <div class="qr-code">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=otpauth://totp/Example:john.doe%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example" alt="QR Code">
+                            </div>
+                            <div class="form-group">
+                                <label for="verificationCode">Verification Code</label>
+                                <input type="text" id="verificationCode" class="form-control" placeholder="Enter 6-digit code" maxlength="6">
+                            </div>
+                        </div>
+                        
+                        <div id="sms2fa" class="two-factor-method" style="display: none;">
+                            <div class="form-group">
+                                <label for="phoneNumber">Phone Number</label>
+                                <input type="tel" id="phoneNumber" class="form-control" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        
+                        <div id="email2fa" class="two-factor-method" style="display: none;">
+                            <div class="info-text">
+                                <i class="fas fa-info-circle"></i> Verification codes will be sent to your email: johndoe@example.com
+                            </div>
+                        </div>
+                        
+                        <button id="enable2FA" class="btn btn-primary">
+                            <i class="fas fa-shield-alt"></i> Enable Two-Factor Authentication
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Login Activity & Security</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Login alerts</strong>
+                                <div class="hint">Get notified about new logins to your account</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="loginAlerts" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Remember this device</strong>
+                                <div class="hint">Don't ask for password on this device for 30 days</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="rememberDevice" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="login-sessions">
+                        <h4>Active Login Sessions</h4>
+                        <div class="session-item">
+                            <div class="session-info">
+                                <strong>Current Session</strong>
+                                <div>Chrome on Windows • Now</div>
+                                <div>IP: 192.168.1.100 • Location: New York, US</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Log Out</button>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-info">
+                                <strong>Mobile App</strong>
+                                <div>iOS Safari • 2 hours ago</div>
+                                <div>IP: 192.168.1.101 • Location: New York, US</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Log Out</button>
+                        </div>
+                    </div>
+                    
+                    <button id="logoutAll" class="btn btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i> Log Out of All Sessions
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Restricted Mode Section -->
+            <section id="restricted" class="settings-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-eye-slash"></i> Restricted Mode</h1>
+                    <p>Filter out potentially mature or inappropriate content</p>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Restricted Mode Settings</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Enable Restricted Mode</strong>
+                                <div class="hint">Hide potentially mature content</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="restrictedMode">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="restrictedSettings">
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>What Restricted Mode does:</strong>
+                                <p>Restricted Mode helps screen out potentially mature content that you may prefer not to see or don't want others in your family to see. No filter is 100% accurate, but it helps avoid most inappropriate content.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Content Filter Level</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="filterLevel" value="strict" checked>
+                                    <span class="radio-custom"></span>
+                                    Strict - Maximum filtering (recommended for children)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="filterLevel" value="moderate">
+                                    <span class="radio-custom"></span>
+                                    Moderate - Balanced filtering (recommended for teens)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="filterLevel" value="light">
+                                    <span class="radio-custom"></span>
+                                    Light - Minimal filtering
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-item">
+                                <div>
+                                    <strong>Filter search results</strong>
+                                    <div class="hint">Apply restricted mode to search results</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="filterSearch" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div>
+                                    <strong>Filter comments</strong>
+                                    <div class="hint">Hide potentially inappropriate comments</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="filterComments" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div>
+                                    <strong>Age restriction bypass</strong>
+                                    <div class="hint">Allow age-restricted content with password</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="ageRestrictionBypass">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="bypassSettings" style="display: none;">
+                            <div class="form-group">
+                                <label for="restrictionPassword">Restriction Bypass Password</label>
+                                <input type="password" id="restrictionPassword" class="form-control" placeholder="Enter bypass password">
+                                <div class="hint">Password required to view age-restricted content</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Parental Controls (Optional)</h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Enable parental controls</strong>
+                                <div class="hint">Set up additional restrictions for child accounts</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="parentalControls">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="parentalSettings" style="display: none;">
+                        <div class="form-group">
+                            <label for="screenTimeLimit">Daily Screen Time Limit</label>
+                            <select id="screenTimeLimit" class="form-control">
+                                <option value="unlimited">No Limit</option>
+                                <option value="1">1 hour</option>
+                                <option value="2">2 hours</option>
+                                <option value="3" selected>3 hours</option>
+                                <option value="4">4 hours</option>
+                                <option value="5">5 hours</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Allowed Content Types</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkbox-custom"></span>
+                                    Educational Content
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkbox-custom"></span>
+                                    Entertainment
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    User-Generated Content
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkbox-custom"></span>
+                                    Music Videos
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="parentEmail">Parent/Guardian Email</label>
+                            <input type="email" id="parentEmail" class="form-control" placeholder="parent@example.com">
+                            <div class="hint">Weekly activity reports will be sent to this email</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" data-section="restricted">
+                    <i class="fas fa-save"></i> Save Restricted Mode Settings
+                </button>
+            </section>
+            
+            <!-- Messages Area -->
+            <div id="messages">
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle message-icon"></i>
+                    <span id="successText">Your changes have been saved successfully!</span>
+                </div>
+                
+                <div id="errorMessage" class="error-message">
+                    <i class="fas fa-exclamation-circle message-icon"></i>
+                    <span id="errorText">Please fix the errors above before saving.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
